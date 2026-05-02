@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orquesta de objetos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra superior: título, transporte y estado MIDI -->
+  <div class="contenedor">
+
+  <header>
+
+    <h1>Orquesta de objetos</h1>
+
+    <div class="controles">
+      <button>Play</button>
+      <button>Stop</button>
+      <div>
+        <label for="bpm">BPM</label>
+        <input type="range" id="bpm" min="20" max="180" value="100">
+        <span>120</span>
+      </div>
+    </div>
+
+    <div class="midi">
+      <span>MIDI</span>
+      <span class="midi-punto desconectado"></span>
+      <span>No se detectan dispositivos</span>
+      <button>Conectar</button>
+    </div>
+
+  </header>
+
+  <main>
+
+    <section>
+
+      <!-- Indicador de posición de reproducción -->
+      <div class="playhead">
+        <div></div>
+        <div>
+          <div class="marcador activo"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+          <div class="marcador"></div>
+        </div>
+      </div>
+
+      <!-- Pista 1: C3 -->
+      <div class="pista pista-1">
+        <div>
+          <button class="pista-btn">1</button>
+          <span>C3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 2: C#3 -->
+      <div class="pista pista-2">
+        <div>
+          <button class="pista-btn">2</button>
+          <span>C#3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 3: D3 -->
+      <div class="pista pista-3">
+        <div>
+          <button class="pista-btn">3</button>
+          <span>D3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 4: D#3 -->
+      <div class="pista pista-4">
+        <div>
+          <button class="pista-btn">4</button>
+          <span>D#3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 5: E3 -->
+      <div class="pista pista-5">
+        <div>
+          <button class="pista-btn">5</button>
+          <span>E3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 6: F3 -->
+      <div class="pista pista-6">
+        <div>
+          <button class="pista-btn">6</button>
+          <span>F3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 7: F#3 -->
+      <div class="pista pista-7">
+        <div>
+          <button class="pista-btn">7</button>
+          <span>F#3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 8: G3 -->
+      <div class="pista pista-8">
+        <div>
+          <button class="pista-btn">8</button>
+          <span>G3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 9: G#3 -->
+      <div class="pista pista-9">
+        <div>
+          <button class="pista-btn">9</button>
+          <span>G#3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 10: A3 -->
+      <div class="pista pista-10">
+        <div>
+          <button class="pista-btn">10</button>
+          <span>A3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 11: A#3 -->
+      <div class="pista pista-11">
+        <div>
+          <button class="pista-btn">11</button>
+          <span>A#3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+      <!-- Pista 12: B3 -->
+      <div class="pista pista-12">
+        <div>
+          <button class="pista-btn">12</button>
+          <span>B3</span>
+        </div>
+        <div>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+          <button class="pad"></button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Secuenciador web MIDI.</p>
+    <p>Práctica de la asignatura <em>Proyecto 3. Aplicación interactiva</em>. 2S 2026. UOC.</p>
+    <p>Fausto Pérez Málaga</p>
+  </footer>
+
+  </div>
+
+  <!-- Panel de configuración de pista -->
+  <div class="panel oculto">
+    <p>Pista <strong></strong></p>
+    <div>
+      <label>Velocity</label>
+      <input type="range" min="0" max="127" value="100">
+      <span>100</span>
+    </div>
+    <div>
+      <label>Probabilidad</label>
+      <input type="range" min="0" max="100" value="100">
+      <span>100%</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
